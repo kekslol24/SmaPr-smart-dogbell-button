@@ -2,7 +2,7 @@ import time
 import paho.mqtt.client as mqtt
 
 # --- KONFIGURATION ---
-MQTT_BROKER = "192.168.1.50" # Die IP deines Brokers
+MQTT_BROKER = "" # Die IP deines Brokers
 TOPIC = "pico/touch"
 CLIENT_ID = "PC_Mock_Sender"
 
