@@ -1,30 +1,41 @@
 import time
 import paho.mqtt.client as mqtt
+from dotenv import load_dotenv
+import os
 
-# --- KONFIGURATION ---
-MQTT_BROKER = "" # Die IP deines Brokers
-TOPIC = "pico/touch"
-CLIENT_ID = "PC_Mock_Sender"
+# Lädt die .env Datei, falls sie lokal existiert
+load_dotenv()
+
+# --- VARIABLEN LADEN (Mit Fallback-Werten wie im Screenshot) ---
+MQTT_BROKER = os.environ.get("MQTT_HOST", "160.85.120.43")
+PORT = int(os.environ.get("MQTT_PORT", 1883))
+
+# Bei User/Passwort und Topic machen wir das genauso
+USER = os.environ.get("MQTT_USER")
+PASS = os.environ.get("MQTT_PASS")
+TOPIC = os.environ.get("MQTT_TOPIC", "dogbell/button/press")
+
+CLIENT_ID = "pc_mock_sender" 
 
 # --- MOCK GENERATOR ---
 def start_pc_mock():
-    # Client erstellen
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=CLIENT_ID)
     
+    # Authentifizierung mit Benutzername und Passwort
+    if USER and PASS:
+        client.username_pw_set(username=USER, password=PASS)
+    
     try:
-        print(f"Verbinde mit Broker: {MQTT_BROKER}...")
-        client.connect(MQTT_BROKER, 1883, 60)
+        print(f"Verbinde mit Broker: {MQTT_BROKER} auf Port {PORT}...")
+        client.connect(MQTT_BROKER, PORT, 60)
         
-        # Startet den Netzwerk-Loop im Hintergrund
         client.loop_start()
 
         while True:
-            # 1. Berührung simulieren
             print("[PC-MOCK] Sende: ON")
             client.publish(TOPIC, "ON")
             time.sleep(0.5)
             
-            # 2. Loslassen simulieren
             print("[PC-MOCK] Sende: OFF")
             client.publish(TOPIC, "OFF")
             
@@ -32,7 +43,7 @@ def start_pc_mock():
             time.sleep(3)
             
     except Exception as e:
-        print(f"Fehler: {e}")
+        print(f"Fehler beim Verbinden: {e}")
     finally:
         client.loop_stop()
         client.disconnect()
