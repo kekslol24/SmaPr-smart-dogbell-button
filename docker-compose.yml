@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+  # 1. Der MQTT Broker
+  mqtt-broker:
+    image: eclipse-mosquitto:latest
+    ports:
+      - "1883:1883"
+
+  # 2. Button Mock (Florian)
+  button-mock:
+    build: 
+      context: ./button
+    environment:
+      - MQTT_HOST=mqtt-broker
+      - MQTT_PORT=1883
+      # Die Werte werden aus der .env Datei gezogen
+      - MQTT_USER=${MQTT_USER_BUTTON}
+      - MQTT_PASS=${MQTT_PASS_BUTTON}
+      - MQTT_TOPIC=${MQTT_TOPIC_BUTTON_PRESS}
+    depends_on:
+      - mqtt-broker
+
+  # 3. Die Eskalations-Pipeline (Fabian F.)
+  escalation:
+    build: 
+      context: ./escalation-pipeline/Mock_EP
+    environment:
+      - MQTT_HOST=mqtt-broker
+      - MQTT_PORT=1883
+      - MQTT_USER=${MQTT_USER_ESCALATION}
+      - MQTT_PASS=${MQTT_PASS_ESCALATION}
+      # Topics für die Pipeline
+      - MQTT_TOPIC_SUBSCRIBE=${MQTT_TOPIC_BUTTON_PRESS}
+      - MQTT_TOPIC_TRIGGER=${MQTT_TOPIC_ESCALATION_TRIGGER}
+      - MQTT_TOPIC_LEVEL=${MQTT_TOPIC_ESCALATION_LEVEL}
+      - MQTT_TOPIC_LOCK=${MQTT_TOPIC_LOCK_COMMAND}
+      - MQTT_TOPIC_FEEDBACK=${MQTT_TOPIC_FEEDBACK_STATUS}
+    depends_on:
+      - mqtt-broker
+
+  # 4. Smart Lock (Ruben)
+  smart-lock:
+    build: 
+      context: ./smart_lock
+    environment:
+      - MQTT_HOST=mqtt-broker
+      - MQTT_PORT=1883
+      - MQTT_USER=${MQTT_USER_SMARTLOCK}
+      - MQTT_PASS=${MQTT_PASS_SMARTLOCK}
+      - MQTT_TOPIC_SUBSCRIBE=${MQTT_TOPIC_LOCK_COMMAND}
+      - MQTT_TOPIC_PUBLISH=${MQTT_TOPIC_LOCK_STATUS}
+    depends_on:
+      - mqtt-broker
+
+  # 5. Messaging / Signaling (Mike)
+  messaging:
+    build: 
+      context: ./Messaging-Signaling/Mock_MS
+    environment:
+      - MQTT_HOST=mqtt-broker
+      - MQTT_PORT=1883
+      - MQTT_USER=${MQTT_USER_MESSAGING}
+      - MQTT_PASS=${MQTT_PASS_MESSAGING}
+      - MQTT_TOPIC_SUBSCRIBE=${MQTT_TOPIC_ESCALATION_TRIGGER}
+      - MQTT_TOPIC_SEND=${MQTT_TOPIC_MESSAGING_SEND}
+      - MQTT_TOPIC_STATUS=${MQTT_TOPIC_MESSAGING_STATUS}
+    depends_on:
+      - mqtt-broker
+
+  # 6. Home Assistant (Jordan)
+  home-assistant:
+    build: 
+      context: ./Home_assitant_smart_puppy_emergency/mock
+    environment:
+      - MQTT_HOST=mqtt-broker
+      - MQTT_PORT=1883
+      - MQTT_USER=${MQTT_USER_HOMEASSISTANT}
+      - MQTT_PASS=${MQTT_PASS_HOMEASSISTANT}
+      - MQTT_TOPIC_MODE=${MQTT_TOPIC_MODE}
+      # Home Assistant hört auf diverse Status-Updates
+      - MQTT_TOPIC_SUB_LOCK=${MQTT_TOPIC_LOCK_STATUS}
+      - MQTT_TOPIC_SUB_MESSAGING=${MQTT_TOPIC_MESSAGING_STATUS}
+    depends_on:
+      - mqtt-broker
+
+  # 7. False Alarm (Valerie)
+  false-alarm:
+    build: 
+      context: ./false_alarm
+    environment:
+      - MQTT_HOST=mqtt-broker
+      - MQTT_PORT=1883
+      # Nutzt hier beispielhaft die FalseAlarm-Credentials
+      - MQTT_USER=${MQTT_USER_FALSEALARM}
+      - MQTT_PASS=${MQTT_PASS_FALSEALARM}
+      - MQTT_TOPIC_REPORT=${MQTT_TOPIC_FALSEALARM_REPORT}
+    depends_on:
+      - mqtt-broker 
