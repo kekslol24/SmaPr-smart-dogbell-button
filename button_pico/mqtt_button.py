@@ -4,8 +4,8 @@ import network
 from umqtt.simple import MQTTClient
 
 # --- KONFIGURATION ---
-WIFI_SSID = "LAPTOP-D2IMLEV3"
-WIFI_PASS = "488-nQ52"
+WIFI_SSID = {""} #Dict aus mehreren Netzen der ZHAW
+WIFI_PASS = "th5sQZ7pd6JP"
 MQTT_BROKER = "160.85.247.244"
 CLIENT_ID = "PicoDogBell_01"
 TOPIC = b"dogbell/button/press"
