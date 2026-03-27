@@ -7,7 +7,7 @@ import os
 load_dotenv()
 
 # --- VARIABLEN LADEN (Mit Fallback-Werten wie im Screenshot) ---
-MQTT_BROKER = os.environ.get("MQTT_HOST", "160.85.120.43")
+MQTT_BROKER = os.environ.get("MQTT_HOST", "160.85.247.244")
 PORT = int(os.environ.get("MQTT_PORT", 1883))
 
 # Bei User/Passwort und Topic machen wir das genauso

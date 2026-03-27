@@ -12,6 +12,12 @@ MQTT_BROKER = "192.168.1.147"
 CLIENT_ID = "PicoDogBell_Keks_01"
 TOPIC = b"dogbell/button/press"
 
+# # --- KONFIGURATION_HOTSPOT ---
+# WIFI_SSID = "LAPTOP-D2IMLEV3"
+# WIFI_PASS = "488-nQ52"
+# MQTT_BROKER = "160.85.247.244"
+# CLIENT_ID = "PicoDogBell_01"
+# TOPIC = b"dogbell/button/press"
 
 # NEU: Die Zugangsdaten aus deiner .env Datei
 MQTT_USER = "button"
