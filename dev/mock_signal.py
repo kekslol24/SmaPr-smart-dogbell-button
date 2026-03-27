@@ -34,13 +34,9 @@ def start_pc_mock():
         while True:
             print("[PC-MOCK] Sende: ON")
             client.publish(TOPIC, "ON")
-            time.sleep(0.5)
-            
-            print("[PC-MOCK] Sende: OFF")
-            client.publish(TOPIC, "OFF")
-            
-            print("Warte 3 Sekunden...")
-            time.sleep(3)
+
+            print("Warte 10 Sekunden...")
+            time.sleep(10)
             
     except Exception as e:
         print(f"Fehler beim Verbinden: {e}")
