@@ -26,11 +26,7 @@ The core logic is written in MicroPython and is stored on the Pico W as main.py 
 
 - Sensitivity Threshold: A touch is registered when the current reading exceeds the baseline by a specific multiplier (right now it is set to 50% above baseline).
 
-<<<<<<< HEAD
-- Power Constraints (No IRQ): Standard hardware interrupts cannot be used for this type of active capacitive sensing since the microcontroller must actively drive the charge cycles. Currently, there is no power-saving workaround implemented. The Pico must remain awake to continuously poll the sensor. (see #11)
-=======
 Power Constraints (No IRQ): Standard hardware interrupts cannot be used for this type of active capacitive sensing since the microcontroller must actively drive the charge cycles. Currently, there is no power-saving workaround implemented. The Pico must remain awake to continuously poll the sensor. (see Issue #11)
->>>>>>> 10c9285f8caf9efea70dafee0191386e680a8c82
 
 - Debouncing: A software cooldown of 5 seconds is implemented after every successful trigger to prevent network spamming.
 
