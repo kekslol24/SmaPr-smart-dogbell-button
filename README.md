@@ -78,4 +78,4 @@ To run the sensor logic on your hardware, you need to prepare the microcontrolle
 
 Install MicroPython: Download the latest MicroPython .uf2 firmware file specifically for the Raspberry Pi Pico W. Hold down the BOOTSEL button on the Pico while plugging it into your PC via USB, and drag the firmware file onto the mounted drive.
 
-Upload the Code: Use an IDE like Thonny or a tool like mpremote to connect to the Pico W. Upload the main.py script directly to the root directory of the microcontroller. Because the file is named main.py, the script will automatically execute whenever the Pico W is connected to a power supply.
+Upload the Code: Use MicroPython in VSCode to connect the Pico W. Upload the main.py script directly to the root directory of the microcontroller as well as the lib folder from the `button_pico` folder.
