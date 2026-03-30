@@ -7,45 +7,43 @@ This document serves as a comprehensive guide for new developers joining the pro
 ### Issue Tracking and Project Management
 All work steps, bug fixes, and feature implementations have been meticulously documented in the GitHub Issues section of this repository. New developers should review the closed issues to understand the historical context of technical decisions, particularly regarding network troubleshooting and sensor calibration.
 
-1. Hardware Architecture
-Capacitive Touch Sensor
-The system does not use a mechanical button. Instead, it relies on the RC (Resistor-Capacitor) time constant principle. A paperclip acts as a capacitor.
+### Hardware Architecture
+- Capacitive Touch Sensor:
+    The system does not use a mechanical button. Instead, it relies on the RC (Resistor-Capacitor) time constant principle. A paperclip acts as a capacitor.
 
-Send Pin (GP15): Configured as an output. It charges the paperclip.
+- Send Pin (GP15): Configured as an output. It charges the paperclip.
 
-Receive Pin (GP14): Configured as an input.
+- Receive Pin (GP14): Configured as an input.
 
 Mechanism: The software sets the Send Pin to LOW, waits briefly, and then sets it to HIGH. A timer measures exactly how long it takes for the Receive Pin to register a HIGH state. When a physical body approaches the paperclip, the capacitance changes, which increases the time it takes for the pin to read HIGH.
 
-2. Software Architecture (MicroPython)
+### Software Architecture (MicroPython)
 The core logic is written in MicroPython and is stored on the Pico W as main.py to ensure it boots automatically when connected to a power supply.
 
-Key Components:
+#### Key Components:
 
-Dynamic Calibration: Upon boot, the system takes 50 readings to establish an environmental baseline. This prevents false triggers caused by varying humidity or enclosure thickness. (still not entirely reliable see #10)
+- Dynamic Calibration: Upon boot, the system takes 50 readings to establish an environmental baseline. This prevents false triggers caused by varying humidity or enclosure thickness. (still not entirely reliable see #10)
 
-Sensitivity Threshold: A touch is registered when the current reading exceeds the baseline by a specific multiplier (right now it is set to 50% above baseline).
+- Sensitivity Threshold: A touch is registered when the current reading exceeds the baseline by a specific multiplier (right now it is set to 50% above baseline).
 
-Power Constraints (No IRQ): Standard hardware interrupts cannot be used for this type of active capacitive sensing since the microcontroller must actively drive the charge cycles. Currently, there is no power-saving workaround implemented. The Pico must remain awake to continuously poll the sensor. (see #11)
+- Power Constraints (No IRQ): Standard hardware interrupts cannot be used for this type of active capacitive sensing since the microcontroller must actively drive the charge cycles. Currently, there is no power-saving workaround implemented. The Pico must remain awake to continuously poll the sensor. (see #11)
 
-Debouncing: A software cooldown of 5 seconds is implemented after every successful trigger to prevent network spamming.
+- Debouncing: A software cooldown of 5 seconds is implemented after every successful trigger to prevent network spamming.
 
-3. Network Routing and WSL2 Integration
+### Network Routing and WSL2 Integration
 
 Routing the MQTT signal from the local Wi-Fi network to the local WSL2 infrastructure requires a network bridge, as the WSL2 container operates on a different internal virtual subnet than the Windows host.
 
-The Network Flow:
+#### The Network Flow:
 
-Local Wi-Fi: The Pico W connects to the local home network or a Windows mobile hotspot.
+- Local Wi-Fi: The Pico W connects to the local home network or a Windows mobile hotspot.
 
-Local Broker: The developer's PC hosts a Docker container running an MQTT Broker locally within an Ubuntu WSL2 environment.
+- Local Broker: The developer's PC hosts a Docker container running an MQTT Broker locally within an Ubuntu WSL2 environment.
 
-Port Proxying: To bridge the local network into the subsystem, a Windows Portproxy is used. Any incoming traffic from the Pico to the Windows PC on port 1883 is actively forwarded through the tunnel to the WSL2 container.
+- Port Proxying: To bridge the local network into the subsystem, a Windows Portproxy is used. Any incoming traffic from the Pico to the Windows PC on port 1883 is actively forwarded through the tunnel to the WSL2 container.
 
-Portproxy Setup Instructions for Local Development
 If you are developing locally and need to route the Pico's signal to the WSL2 subsystem, run the following commands in an Administrator PowerShell on your Windows machine:
 
-PowerShell
 ### Reset existing rules to avoid conflicts
 netsh interface portproxy reset
 
@@ -63,10 +61,10 @@ netsh interface portproxy add v4tov4 listenport=1883 listenaddress="DEVICE IP" c
 New-NetFirewallRule -DisplayName "Pico_MQTT_Bridge" -Direction Inbound -LocalPort 1883 -Protocol TCP -Action Allow
 ``` 
 
-4. Dockerized MQTT Broker
+### Dockerized MQTT Broker
 To understand the Docker setup, visit the MQTT repository of @gschwfa1.
 
-5. Lessons Learned
+### Lessons Learned
 
 Capacitive Sensing vs. Hardware Interrupts: I initially attempted to use hardware IRQs to wake the device. I learned that active RC-based capacitive sensors require a continuous execution loop. Because the microcontroller must actively drive the charge cycles, the Pico must remain fully awake to poll the sensor, making hardware IRQs and deep sleep states incompatible with this specific hardware setup.
 
@@ -74,7 +72,7 @@ WSL2 Network Isolation: Early development involved running the MQTT broker in WS
 
 Host-to-Subsystem Routing: Since the Pico was connecting to a local WSL container rather than a remote university server, I learned how to utilize the Windows host network stack (netsh portproxy). This proved to be a highly effective solution to route raw TCP packets from the local Wi-Fi network directly into the isolated WSL2 environment.
 
-6. Deployment and Usage
+### Deployment and Usage
 
 To run the sensor logic on your hardware, you need to prepare the microcontroller before the system can operate:
 
