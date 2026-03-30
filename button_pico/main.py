@@ -119,5 +119,3 @@ while True:
             pass
             
         print("Bereit für die nächste Berührung...")
-    
-    time.sleep_ms(5)

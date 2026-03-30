@@ -28,7 +28,7 @@ print(f"Kalibrierung fertig. Basiswert: {baseline:.2f}")
 
 # NEU: Kurze Pause und eine Blind-Messung, um Geister-Signale zu löschen
 print("Stabilisierung...")
-time.sleep(2) 
+time.sleep(5) 
 get_reading() 
 
 # Den Timer erst JETZT auf die aktuelle Zeit setzen
