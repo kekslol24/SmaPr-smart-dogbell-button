@@ -26,7 +26,7 @@ Dynamic Calibration: Upon boot, the system takes 50 readings to establish an env
 
 Sensitivity Threshold: A touch is registered when the current reading exceeds the baseline by a specific multiplier (right now it is set to 50% above baseline).
 
-Power Constraints (No IRQ): Standard hardware interrupts cannot be used for this type of active capacitive sensing since the microcontroller must actively drive the charge cycles. Currently, there is no power-saving workaround implemented. The Pico must remain awake to continuously poll the sensor. (see #11)
+Power Constraints (No IRQ): Standard hardware interrupts cannot be used for this type of active capacitive sensing since the microcontroller must actively drive the charge cycles. Currently, there is no power-saving workaround implemented. The Pico must remain awake to continuously poll the sensor. (see Issue #11)
 
 Debouncing: A software cooldown of 5 seconds is implemented after every successful trigger to prevent network spamming.
 
