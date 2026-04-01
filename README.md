@@ -18,7 +18,7 @@ All work steps, bug fixes, and feature implementations have been meticulously do
 Mechanism: The software sets the Send Pin to LOW, waits briefly, and then sets it to HIGH. A timer measures exactly how long it takes for the Receive Pin to register a HIGH state. When a physical body approaches the paperclip, the capacitance changes, which increases the time it takes for the pin to read HIGH.
 
 ### Software Architecture (MicroPython)
-The core logic is written in MicroPython and is stored on the Pico W as main.py to ensure it boots automatically when connected to a power supply.
+The core logic is written in MicroPython and is stored on the Pico W as `main.py` to ensure it boots automatically when connected to a power supply.
 
 #### Key Components:
 
@@ -41,6 +41,8 @@ Routing the MQTT signal from the local Wi-Fi network to the local WSL2 infrastru
 - Local Broker: The developer's PC hosts a Docker container running an MQTT Broker locally within an Ubuntu WSL2 environment.
 
 - Port Proxying: To bridge the local network into the subsystem, a Windows Portproxy is used. Any incoming traffic from the Pico to the Windows PC on port 1883 is actively forwarded through the tunnel to the WSL2 container.
+
+- The `main.py` file already has the right values to connect to the ZHAW-WiFi. Let your supervisor know to register the MAC-adress of your device ([Issue 8](https://github.zhaw.ch/ADLS-Smart-Production/button/issues/8))
 
 If you are developing locally and need to route the Pico's signal to the WSL2 subsystem, run the following commands in an Administrator PowerShell on your Windows machine:
 
@@ -79,4 +81,4 @@ To run the sensor logic on your hardware, you need to prepare the microcontrolle
 
 Install MicroPython: Download the latest MicroPython .uf2 firmware file specifically for the Raspberry Pi Pico W. Hold down the BOOTSEL button on the Pico while plugging it into your PC via USB, and drag the firmware file onto the mounted drive.
 
-Upload the Code: Use MicroPython in VSCode to connect the Pico W. Upload the main.py script directly to the root directory of the microcontroller as well as the lib folder from the `button_pico` folder.
+Upload the Code: Use MicroPython in VSCode to connect the Pico W. Upload the `main.py` script directly to the root directory of the microcontroller as well as the lib folder from the `button_pico` folder.
