@@ -79,6 +79,6 @@ Host-to-Subsystem Routing: Since the Pico was connecting to a local WSL containe
 
 To run the sensor logic on your hardware, you need to prepare the microcontroller before the system can operate:
 
-Install MicroPython: Download the latest MicroPython .uf2 firmware file specifically for the Raspberry Pi Pico W. Hold down the BOOTSEL button on the Pico while plugging it into your PC via USB, and drag the firmware file onto the mounted drive.
+- Install MicroPython: Download the latest MicroPython .uf2 firmware file specifically for the Raspberry Pi Pico W. Hold down the BOOTSEL button on the Pico while plugging it into your PC via USB, and drag the firmware file onto the mounted drive.
 
-Upload the Code: Use MicroPython in VSCode to connect the Pico W. Upload the `main.py` script directly to the root directory of the microcontroller as well as the lib folder from the `button_pico` folder.
+- Upload the Code: Use MicroPython in VSCode to connect the Pico W. Upload the `main.py` script directly to the root directory of the microcontroller as well as the lib folder from the `button_pico` folder.
