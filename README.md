@@ -64,7 +64,7 @@ If you are developing locally and need to route the Pico's signal to the WSL2 su
 ``` powershell
 netsh interface portproxy reset
 ``` 
-## Create the bridge:
+#### Create the bridge:
 ``` powershell
 # Reset existing rules to avoid conflicts
 netsh interface portproxy reset
