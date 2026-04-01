@@ -22,11 +22,11 @@ The core logic is written in MicroPython and is stored on the Pico W as main.py 
 
 #### Key Components:
 
-- Dynamic Calibration: Upon boot, the system takes 50 readings to establish an environmental baseline. This prevents false triggers caused by varying humidity or enclosure thickness. (still not entirely reliable see #10)
+- Dynamic Calibration: Upon boot, the system takes 50 readings to establish an environmental baseline. This prevents false triggers caused by varying humidity or enclosure thickness. (still not entirely reliable see [Issue 10](https://github.zhaw.ch/ADLS-Smart-Production/button/issues/10))
 
 - Sensitivity Threshold: A touch is registered when the current reading exceeds the baseline by a specific multiplier (right now it is set to 50% above baseline).
 
-Power Constraints (No IRQ): Standard hardware interrupts cannot be used for this type of active capacitive sensing since the microcontroller must actively drive the charge cycles. Currently, there is no power-saving workaround implemented. The Pico must remain awake to continuously poll the sensor. (see Issue #11)
+Power Constraints (No IRQ): Standard hardware interrupts cannot be used for this type of active capacitive sensing since the microcontroller must actively drive the charge cycles. Currently, there is no power-saving workaround implemented. The Pico must remain awake to continuously poll the sensor. (see [Issue 11](https://github.zhaw.ch/ADLS-Smart-Production/button/issues/11))
 
 - Debouncing: A software cooldown of 5 seconds is implemented after every successful trigger to prevent network spamming.
 
@@ -62,7 +62,7 @@ New-NetFirewallRule -DisplayName "Pico_MQTT_Bridge" -Direction Inbound -LocalPor
 ``` 
 
 ### Dockerized MQTT Broker
-To understand the Docker setup, visit the MQTT repository of @gschwfa1.
+To understand the Docker setup, visit the MQTT repository of [@gschwfa1](https://github.zhaw.ch/ADLS-Smart-Production/MQTT)).
 
 ### Lessons Learned
 
