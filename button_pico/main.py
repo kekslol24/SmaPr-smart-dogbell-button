@@ -4,25 +4,17 @@ import network
 from umqtt.simple import MQTTClient
 
 # --- KONFIGURATION ---
-WIFI_SSID = "Sunrise_4732868" #Dict aus mehreren Netzen der ZHAW
-# WIFI_PASS = "th5sQZ7pd6JP"
-WIFI_PASS = "npbzuy7jbepynyeR"
+WIFI_SSID = "iot-ZHAW"
+WIFI_PASS = "th5sQZ7pd6JP"
 MQTT_BROKER = "192.168.1.147"
 
 CLIENT_ID = "PicoDogBell_Keks_01"
 TOPIC = b"dogbell/button/press"
 
-# # --- KONFIGURATION_HOTSPOT ---
-# WIFI_SSID = "LAPTOP-D2IMLEV3"
-# WIFI_PASS = "488-nQ52"
-# MQTT_BROKER = "160.85.247.244"
-# CLIENT_ID = "PicoDogBell_01"
-# TOPIC = b"dogbell/button/press"
 
-# NEU: Die Zugangsdaten aus deiner .env Datei
 MQTT_USER = "button"
 MQTT_PASS = "button123"
-TOPIC = b"dogbell/button/press"  # NEU: Angepasstes Topic
+TOPIC = b"dogbell/button/press" 
 
 # --- HARDWARE SETUP ---
 send_pin = machine.Pin(15, machine.Pin.OUT)
@@ -53,7 +45,6 @@ def get_reading():
 connect_wifi()
 
 print(f"Versuche Broker {MQTT_BROKER} zu erreichen...")
-# NEU: Wir übergeben user und password an den MQTTClient
 client = MQTTClient(
     client_id=CLIENT_ID, 
     server=MQTT_BROKER, 
@@ -107,15 +98,14 @@ while True:
             
         last_trigger_time = current_time
         
-        # 5 Sekunden Sperre
         time.sleep(5)
         
         led.value(0)
         
-        # Optional: Reset-Signal senden
-        try:
-            client.publish(TOPIC, b"OFF")
-        except:
-            pass
+        # # Optional: Reset-Signal senden
+        # try:
+        #     client.publish(TOPIC, b"OFF")
+        # except:
+        #     pass
             
         print("Bereit für die nächste Berührung...")
