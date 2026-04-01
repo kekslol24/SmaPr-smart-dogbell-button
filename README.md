@@ -82,3 +82,5 @@ To run the sensor logic on your hardware, you need to prepare the microcontrolle
 - Install MicroPython: Download the latest MicroPython .uf2 firmware file specifically for the Raspberry Pi Pico W. Hold down the BOOTSEL button on the Pico while plugging it into your PC via USB, and drag the firmware file onto the mounted drive.
 
 - Upload the Code: Use MicroPython in VSCode to connect the Pico W. Upload the `main.py` script directly to the root directory of the microcontroller as well as the lib folder from the `button_pico` folder.
+
+- From here on it's Plug & Play. Connect the Pico to a power source and it will automatically turn on, connect to the ZHAW-WiFi and check for being pressed.
