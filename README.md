@@ -1,4 +1,18 @@
 ## DogBell Project Documentation and Onboarding Guide
+
+### Table of Content
+[Project Overview](#project-overview)  
+[Issue Tracking and Project Management](#issue-tracking-and-project-management)  
+[Hardware Architecture](#hardware-architecture)  
+[Software Architecture (MicroPython)](#software-architecture-micropython)  
+[Network Routing and WSL2 Integration](#network-routing-and-wsl2-integration)  
+[Reset existing rules to avoid conflicts](#reset-existing-rules-to-avoid-conflicts)  
+[Dockerized MQTT Broker](#dockerized-mqtt-broker)  
+[Lessons Learned](#lessons-learned)  
+[Deployment and Usage](#deployment-and-usage)
+
+
+
 ### Project Overview
 The DogBell project is an IoT-based, contactless doorbell system designed for pets. It utilizes a Raspberry Pi Pico W to detect capacitive changes when a dog touches a designated area on a physical device. Upon detection, the device transmits an MQTT message to a centralized, Dockerized MQTT broker hosted on the ZHAW university network.
 
