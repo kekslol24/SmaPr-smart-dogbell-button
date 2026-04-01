@@ -45,8 +45,9 @@ Routing the MQTT signal from the local Wi-Fi network to the local WSL2 infrastru
 If you are developing locally and need to route the Pico's signal to the WSL2 subsystem, run the following commands in an Administrator PowerShell on your Windows machine:
 
 ### Reset existing rules to avoid conflicts
+``` powershell
 netsh interface portproxy reset
-
+``` 
 ## Create the bridge:
 ``` powershell
 # Reset existing rules to avoid conflicts
